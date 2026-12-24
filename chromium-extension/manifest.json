@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Local Agent",
+  "version": "0.1.0",
+  "description": "A side panel browser agent driven by a model running on your own computer.",
+  "minimum_chrome_version": "124",
+  "permissions": ["tabs", "storage", "webRequest", "scripting", "sidePanel"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "service-worker.js" },
+  "action": { "default_title": "Local Agent", "default_icon": "icon.png" },
+  "icons": { "128": "icon.png" },
+  "side_panel": { "default_path": "sidebar.html" }
+}

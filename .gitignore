@@ -1,0 +1,10 @@
+# Made by build.cmd
+/build/
+
+# Local only
+*.log
+/profile/
+__pycache__/
+
+# Old experiments and tools, kept on this PC only
+/archive/

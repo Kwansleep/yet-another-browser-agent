@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Local Agent</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <header>
+    <button id="pick" aria-pressed="false" title="Pick an element on the page, then ask about it">
+      <img src="icon.svg" alt="Pick an element">
+    </button>
+    <span class="title">Local Agent</span>
+    <button id="clear" class="quiet" title="Clear the conversation and recorded console and network data">Clear</button>
+    <button id="settingsToggle" class="quiet" aria-expanded="false" aria-controls="settings">Settings</button>
+  </header>
+
+  <section id="settings" hidden>
+    <label>Model server <input id="server" type="text"></label>
+    <label>Model name <input id="model" type="text"></label>
+    <div class="pair">
+      <label>Most steps <input id="steps" type="number" min="1" max="200"></label>
+      <label>Most minutes <input id="minutes" type="number" min="1" max="120"></label>
+    </div>
+    <label class="check"><input id="allowLocal" type="checkbox"> Allow pages on this computer or local network</label>
+    <label class="check"><input id="flagRisky" type="checkbox"> Flag risky actions (buttons like delete, send, buy, confirm) in red</label>
+    <label class="check"><input id="waitForRisky" type="checkbox"> Flagged actions wait for my OK instead of counting down</label>
+    <label class="check"><input id="rememberPages" type="checkbox"> Remember earlier pages</label>
+    <p class="hint">On: follow-up questions are faster and it can look back at pages, but the context fills up sooner.
+      Off: it only sees the current page.</p>  </section>
+
+  <!-- An action waiting for approval: pinned above the conversation. -->
+  <div id="confirm" role="alertdialog" aria-labelledby="confirmTitle" aria-describedby="question" hidden>
+    <div class="confirm-head">
+      <span id="confirmTitle"></span>
+      <span id="secondsLeft"></span>
+    </div>
+    <progress id="progress" max="1" value="1"></progress>
+    <p id="question"></p>
+    <div class="buttons">
+      <button id="allow" class="primary">Proceed</button>
+      <button id="pause">Pause</button>
+      <button id="deny" class="danger">Cancel</button>
+    </div>
+  </div>
+
+  <!-- The only part that scrolls. -->
+  <main id="log" aria-live="polite"></main>
+
+  <footer>
+    <!-- The element picked on the page, sent along with the next message. -->
+    <div id="chip" hidden>
+      <span id="chipText"></span>
+      <button id="chipRemove" class="quiet" title="Don't send this element">✕</button>
+    </div>
+
+    <div class="composer">
+      <textarea id="task" rows="1" placeholder="Ask about this page, or give a task…"></textarea>
+      <button id="run" class="primary">Send</button>
+      <button id="stop" disabled>Stop</button>
+    </div>
+
+    <div class="under">
+      <label class="check" title="Analyze the page on screen without clicking, typing, reloading or leaving it">
+        <input id="readOnly" type="checkbox" checked> Read-only
+      </label>
+      <label id="saferLabel" class="check" title="Show each action for 5 seconds before doing it, so you can cancel or pause">
+        <input id="safer" type="checkbox" checked> Safer
+      </label>
+      <span id="modeNote" role="status"></span>
+      <span id="status"></span>
+      <span id="context" title="How full the model's memory was at its last reply">
+        <meter id="meter" min="0" max="1" high="0.8" optimum="0" value="0"></meter>
+        <span id="contextText">Context: empty</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="compat.js"></script>
+  <script src="markdown.js"></script>
+  <script src="agent.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>
