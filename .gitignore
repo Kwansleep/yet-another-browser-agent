@@ -1,5 +1,6 @@
-# Made by build.cmd
-/build/
+# Made by build.cmd / build.sh from src/
+/firefox-extension/
+/chromium-extension/
 
 # Local only
 *.log

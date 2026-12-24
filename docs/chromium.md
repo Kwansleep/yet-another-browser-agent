@@ -7,7 +7,7 @@ can do: read-only mode, Safer mode, the safety stops and so on all work the same
 
 1. Run `build.cmd` (Linux: `sh build.sh`), then open `brave://extensions` (or `chrome://extensions`, `edge://extensions`)
 2. Turn on **Developer mode**
-3. Click **Load unpacked** and pick the `build\chromium-extension` folder
+3. Click **Load unpacked** and pick the `chromium-extension` folder
 4. Start the model server, then click the blue arrow button in the toolbar
    (pin it from the puzzle-piece menu if it's hidden)
 
@@ -17,8 +17,8 @@ To use it in private windows, turn on **Allow in Private** (or Incognito) on the
 
 ## After changing the code
 
-Both browsers share the code in `shared\`. Files only Chromium needs are in `chromium-extension\`. Don't edit
-`build\`; change the source, rebuild, then press the reload arrow on the extension's card:
+Both browsers share the code in `src\shared\`. Files only Chromium needs are in `src\chromium\`. Don't edit
+`chromium-extension\`; change the source, rebuild, then press the reload arrow on the extension's card:
 
 ```powershell
 .\build.cmd

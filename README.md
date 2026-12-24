@@ -9,7 +9,7 @@ on your own PC. Works in Firefox, and in Brave, Chrome and Edge. No cloud accoun
 It has been tested with llama.cpp running Qwen4-35B-A3B. The sidebar expects `http://127.0.0.1:8090/v1` and the
 model name `qwen4-35b`; if yours differ, change them in the sidebar's Settings.
 
-**2. Build the extensions** (copies the shared code into each one):
+**2. Build the extensions.** This creates the `firefox-extension` and `chromium-extension` folders:
 
 On Windows:
 
@@ -26,9 +26,9 @@ sh build.sh
 **3. Add the extension:**
 
 - **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick
-  `build\firefox-extension\manifest.json`. Repeat after restarting Firefox.
+  `firefox-extension\manifest.json`. Repeat after restarting Firefox.
 - **Brave, Chrome, Edge:** open `brave://extensions` (or `chrome://`, `edge://`), turn on **Developer mode**,
-  click **Load unpacked** and pick the `build\chromium-extension` folder.
+  click **Load unpacked** and pick the `chromium-extension` folder.
 
 On Linux, write those paths with `/`.
 
@@ -41,10 +41,10 @@ Untick Read-only to let it act.
 
 | Folder | What's in it |
 |---|---|
-| `shared\` | Almost all the code: the agent, the sidebar and the page tools |
-| `firefox-extension\` | What only Firefox needs |
-| `chromium-extension\` | What only Brave, Chrome and Edge need |
-| `build\` | Made by the build script; load the extension from here, don't edit it |
+| `src\shared\` | Almost all the code: the agent, the sidebar and the page tools |
+| `src\firefox\` | What only Firefox needs |
+| `src\chromium\` | What only Brave, Chrome and Edge need |
+| `firefox-extension\`, `chromium-extension\` | Made by the build script; load these, don't edit them |
 
 ## More
 

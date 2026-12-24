@@ -1,17 +1,17 @@
 # Firefox sidebar agent
 
-A sidebar in Firefox that does browser tasks using your local model. Run `build.cmd` (Linux: `sh build.sh`) first; the extension is then in `build\firefox-extension\`.
+A sidebar in Firefox that does browser tasks using your local model. Run `build.cmd` (Linux: `sh build.sh`) first; the extension is then in `firefox-extension\`.
 
 ## Install
 
 1. In Firefox, open `about:debugging#/runtime/this-firefox`
 2. Click **Load Temporary Add-on…**
-3. Pick `build\firefox-extension\manifest.json` from this project
+3. Pick `firefox-extension\manifest.json` from this project
 
 Firefox removes temporary add-ons when it restarts, so repeat this after a restart.
 To keep it installed, the extension has to be signed with a free Mozilla add-ons account (not done yet).
 
-After editing any file in `shared\` or `firefox-extension\`, run the build script again and click **Reload** on the same page.
+After editing any file in `src\shared\` or `src\firefox\`, run the build script again and click **Reload** on the same page.
 
 ## Use
 
