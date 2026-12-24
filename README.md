@@ -11,8 +11,16 @@ model name `qwen4-35b`; if yours differ, change them in the sidebar's Settings.
 
 **2. Build the extensions** (copies the shared code into each one):
 
+On Windows:
+
 ```powershell
 .\build.cmd
+```
+
+On Linux:
+
+```bash
+sh build.sh
 ```
 
 **3. Add the extension:**
@@ -21,6 +29,8 @@ model name `qwen4-35b`; if yours differ, change them in the sidebar's Settings.
   `build\firefox-extension\manifest.json`. Repeat after restarting Firefox.
 - **Brave, Chrome, Edge:** open `brave://extensions` (or `chrome://`, `edge://`), turn on **Developer mode**,
   click **Load unpacked** and pick the `build\chromium-extension` folder.
+
+On Linux, write those paths with `/`.
 
 **4. Use it:** click the blue arrow button in the toolbar, type a task and press Enter.
 
@@ -34,7 +44,7 @@ Untick Read-only to let it act.
 | `shared\` | Almost all the code: the agent, the sidebar and the page tools |
 | `firefox-extension\` | What only Firefox needs |
 | `chromium-extension\` | What only Brave, Chrome and Edge need |
-| `build\` | Made by `build.cmd`; load the extension from here, don't edit it |
+| `build\` | Made by the build script; load the extension from here, don't edit it |
 
 ## More
 

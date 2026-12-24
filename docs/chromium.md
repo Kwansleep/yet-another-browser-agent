@@ -5,7 +5,7 @@ can do: read-only mode, Safer mode, the safety stops and so on all work the same
 
 ## Install
 
-1. Run `build.cmd`, then open `brave://extensions` (or `chrome://extensions`, `edge://extensions`)
+1. Run `build.cmd` (Linux: `sh build.sh`), then open `brave://extensions` (or `chrome://extensions`, `edge://extensions`)
 2. Turn on **Developer mode**
 3. Click **Load unpacked** and pick the `build\chromium-extension` folder
 4. Start the model server, then click the blue arrow button in the toolbar
@@ -23,6 +23,8 @@ Both browsers share the code in `shared\`. Files only Chromium needs are in `chr
 ```powershell
 .\build.cmd
 ```
+
+On Linux, run `sh build.sh`.
 
 ## What has been tested
 
